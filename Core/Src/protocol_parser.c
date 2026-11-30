@@ -193,9 +193,16 @@ void fillDataField() {
     // определение последнего номера элемента страницы, до которого необходимо выполнять считывание страницы
     last_elem = first_elem + read.num_ready_bytes - 1;
 
-	for (uint16_t k = 3, i = first_elem; i <= last_elem; i++, k++) {
+	//uint8_t read_flash_data[10];
+	//uint8_t r = 0;
+
+	for (uint16_t k = 3, r = 0, i = first_elem; i <= last_elem; i++, k++, r++) {
 		response[k] = data_buf[i];
+		//read_flash_data[r] = data_buf[i];
 	}
+	//uint8_t a[2] = {0xFF,0xFF};
+	//HAL_UART_Transmit(&huart1, a, 2, 100);
+	//HAL_UART_Transmit(&huart1, read_flash_data, 2, 100);
 
 	// обновление номера последнего считанного слова страницы
 	if (read.page_offset_read == -1) {
@@ -412,7 +419,11 @@ void parserFSM() {
 			// анализ полученной команды
 			switch (safe_command_frame[2]) {
 			case CMD_GET_MEASURE:
-				fillDataFrame();
+				if (read.num_ready_bytes != 0) {
+					fillDataFrame();
+				} else {
+					sendPreviousResponse();
+				}
 				break;
 			case CMD_STATUS:
 				// обновление числа готовых для измерения

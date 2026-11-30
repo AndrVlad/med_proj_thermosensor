@@ -215,6 +215,9 @@ int main(void)
 	  }
 	  result_data.word = (uint16_t)(t*100.0);
 	  W25_Write_Page(result_data.bytes, page_ptr, page_pos_ptr*2, 2); //save 2 bytes to flash
+	  //uint8_t a[2] = {0xAA,0xAA};
+	  //HAL_UART_Transmit(&huart1, a, 2, 100);
+	  //HAL_UART_Transmit(&huart1, result_data.bytes, 2, 100);
 	  page_pos_ptr++;
 	  if (page_pos_ptr == 127) //page is full
 	  {
